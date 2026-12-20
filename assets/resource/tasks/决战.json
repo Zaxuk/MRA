@@ -11,7 +11,9 @@
                 "第二关指定开局潜艇",
                 "决战打完次数",
                 "决战船舱满自动拆船（危险功能）",
-                "决战使用奇尔沙治"
+                "决战使用奇尔沙治",
+                "决战大破/中破舰船处理",
+                "决战修理方式"
             ],
             "pipeline_override": {}
         }
@@ -407,6 +409,243 @@
                     }
                 }
             ]
+        },
+        "决战大破/中破舰船处理": {
+            "description": "与大破/中破有关的检测、修理与入浴选择；“修”类会按所选范围处理，“终止”类在检测到对应破损时结束任务；“智能修理”在一半及以上潜艇受损或存在大破潜艇时触发修理（修理全部中破/大破潜艇），修理方式沿用“决战修理方式”",
+            "cases": [
+                {
+                    "name": "存在大破修大破",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "大破",
+                                        "mode": "repair",
+                                        "select": "大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战中破修理BOSS": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS2": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS3": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS4": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "存在大破修中/大破",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "大破",
+                                        "mode": "repair",
+                                        "select": "中破大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战修理中破舰船": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船2": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船3": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船4": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "存在中破修中/大破",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "中破大破",
+                                        "mode": "repair",
+                                        "select": "中破大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战修理中破舰船": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船2": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船3": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船4": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "存在大破终止战斗",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "大破",
+                                        "mode": "terminate",
+                                        "select": "大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战中破修理BOSS": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS2": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS3": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS4": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "存在中破终止战斗",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "中破大破",
+                                        "mode": "terminate",
+                                        "select": "中破大破"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "智能修理",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "大破",
+                                        "mode": "smart",
+                                        "select": "中破大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战修理中破舰船": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船2": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船3": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船4": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "决战修理方式": {
+            "type": "switch",
+            "description": "<span style=\"color: red;\">自动泡澡会占用修理位，修理位满时按设定间隔等待空位</span><br>检测到破损后点击右上角修理舰船，选择舰船并全部入浴，然后返回编队等待修理完成；泡澡期间不会使用快速修理",
+            "cases": [
+                {
+                    "name": "快速修理",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "自动泡澡",
+                    "pipeline_override": {
+                        "决战设置修理方式": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_mode",
+                                    "custom_action_param": {
+                                        "bath": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "option": [
+                        "泡澡检查间隔(ms)",
+                        "泡澡等待空位(ms)"
+                    ]
+                }
+            ]
+        },
+        "泡澡检查间隔(ms)": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "泡澡检查间隔(ms)",
+                    "default": "60000",
+                    "pipeline_type": "int",
+                    "verify": "^[1-9][0-9]*$",
+                    "pattern_msg": "必须为正整数"
+                }
+            ],
+            "pipeline_override": {
+                "决战泡澡等待": {
+                    "post_delay": "{泡澡检查间隔(ms)}"
+                }
+            }
+        },
+        "泡澡等待空位(ms)": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "泡澡等待空位(ms)",
+                    "default": "60000",
+                    "pipeline_type": "int",
+                    "verify": "^[1-9][0-9]*$",
+                    "pattern_msg": "必须为正整数"
+                }
+            ],
+            "pipeline_override": {
+                "决战泡澡等待空位": {
+                    "post_delay": "{泡澡等待空位(ms)}"
+                }
+            }
         }
     }
 }

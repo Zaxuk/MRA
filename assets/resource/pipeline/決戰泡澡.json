@@ -1,0 +1,579 @@
+{
+    "决战大破颜色": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ],
+                "connected": true
+            }
+        }
+    },
+    "决战中破颜色": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    60,
+                    423,
+                    888,
+                    11
+                ],
+                "lower": [
+                    233,
+                    172,
+                    25
+                ],
+                "upper": [
+                    237,
+                    182,
+                    52
+                ],
+                "connected": true
+            }
+        }
+    },
+    "决战设置修理策略": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_repair_strategy",
+                "custom_action_param": {
+                    "threshold": "大破",
+                    "mode": "repair",
+                    "select": "大破"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战设置修理方式"
+        ]
+    },
+    "决战设置修理方式": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_repair_mode",
+                "custom_action_param": {
+                    "bath": false
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "自动决战主流程"
+        ]
+    },
+    "自动决战主流程": {
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "[JumpBack]领取奖励",
+            "点击决战",
+            "决战沉默战士",
+            "[JumpBack]活动退出",
+            "[JumpBack]退出决战",
+            "自动决战",
+            "识别决战关卡"
+        ]
+    },
+    "决战泡澡入口1": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_bath_resume",
+                "custom_action_param": {
+                    "resume": "决战开始出征"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前往浴场"
+        ]
+    },
+    "决战泡澡入口2": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_bath_resume",
+                "custom_action_param": {
+                    "resume": "决战开始出征2"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前往浴场"
+        ]
+    },
+    "决战泡澡入口3": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_bath_resume",
+                "custom_action_param": {
+                    "resume": "决战开始出征3"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前往浴场"
+        ]
+    },
+    "决战泡澡入口4": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_bath_resume",
+                "custom_action_param": {
+                    "resume": "决战开始出征4"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前往浴场"
+        ]
+    },
+    "决战泡澡入口BOSS1": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_bath_resume",
+                "custom_action_param": {
+                    "resume": "决战开始出征BOSS"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前往浴场"
+        ]
+    },
+    "决战泡澡入口BOSS2": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_bath_resume",
+                "custom_action_param": {
+                    "resume": "决战开始出征BOSS2"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前往浴场"
+        ]
+    },
+    "决战泡澡入口BOSS3": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_bath_resume",
+                "custom_action_param": {
+                    "resume": "决战开始出征BOSS3"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前往浴场"
+        ]
+    },
+    "决战泡澡入口BOSS4": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_bath_resume",
+                "custom_action_param": {
+                    "resume": "决战开始出征BOSS4"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前往浴场"
+        ]
+    },
+    "决战前往浴场": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/修理舰船.png",
+                "roi": [
+                    1000,
+                    0,
+                    280,
+                    80
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战浴场选择舰船"
+        ]
+    },
+    "决战浴场选择舰船": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/选择舰船.png",
+                "roi": [
+                    1000,
+                    0,
+                    280,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡选择船只",
+            "决战浴场全部入浴"
+        ],
+        "on_error": [
+            "决战泡澡关闭弹窗",
+            "决战泡澡返回编队"
+        ]
+    },
+    "决战泡澡大破颜色": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    40,
+                    500,
+                    1100,
+                    50
+                ],
+                "lower": [
+                    225,
+                    86,
+                    32
+                ],
+                "upper": [
+                    229,
+                    106,
+                    57
+                ],
+                "connected": true
+            }
+        }
+    },
+    "决战泡澡中破颜色": {
+        "recognition": {
+            "type": "ColorMatch",
+            "param": {
+                "roi": [
+                    40,
+                    500,
+                    1100,
+                    50
+                ],
+                "lower": [
+                    233,
+                    172,
+                    25
+                ],
+                "upper": [
+                    237,
+                    182,
+                    52
+                ],
+                "connected": true
+            }
+        }
+    },
+    "决战泡澡选择船只": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "click_bath_ships"
+            }
+        },
+        "pre_delay": 500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战浴场全部入浴"
+        ],
+        "on_error": [
+            "决战泡澡返回编队"
+        ]
+    },
+    "决战泡澡关闭弹窗": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出修理.png",
+                "roi": [
+                    1100,
+                    0,
+                    180,
+                    120
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 500,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡返回编队"
+        ]
+    },
+    "决战浴场全部入浴": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "全部入浴"
+                ],
+                "roi": [
+                    817,
+                    98,
+                    169,
+                    48
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡满位检测",
+            "决战泡澡返回编队"
+        ],
+        "on_error": [
+            "决战泡澡关闭弹窗",
+            "决战泡澡返回编队"
+        ]
+    },
+    "决战泡澡满位检测": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "全部入浴"
+                ],
+                "roi": [
+                    817,
+                    98,
+                    169,
+                    48
+                ]
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡等待空位"
+        ]
+    },
+    "决战泡澡等待空位": {
+        "post_delay": 60000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战浴场全部入浴",
+            "决战泡澡返回编队"
+        ]
+    },
+    "决战泡澡返回编队": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出浴场.png",
+                "roi": [
+                    0,
+                    0,
+                    140,
+                    100
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡刷新编队",
+            "决战泡澡入浴失败"
+        ]
+    },
+    "决战泡澡刷新编队": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "refresh_formation"
+            }
+        },
+        "pre_delay": 500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡检查修理中",
+            "决战泡澡复核"
+        ]
+    },
+    "决战泡澡刷新编队复核": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "refresh_formation"
+            }
+        },
+        "pre_delay": 500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡检查修理中2",
+            "决战泡澡完成"
+        ]
+    },
+    "决战泡澡入浴失败": {
+        "post_delay": 60000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战前往浴场"
+        ]
+    },
+    "决战泡澡等待": {
+        "post_delay": 60000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡刷新编队",
+            "决战泡澡复核"
+        ]
+    },
+    "决战泡澡检查修理中": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "修理中"
+                ],
+                "roi": [
+                    40,
+                    150,
+                    1000,
+                    400
+                ]
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡等待"
+        ]
+    },
+    "决战泡澡复核": {
+        "post_delay": 10000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡刷新编队复核",
+            "决战泡澡完成"
+        ]
+    },
+    "决战泡澡检查修理中2": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "修理中"
+                ],
+                "roi": [
+                    40,
+                    150,
+                    1000,
+                    400
+                ]
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡等待"
+        ]
+    },
+    "决战泡澡完成": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "resume_bath"
+            }
+        },
+        "post_wait_freezes": 0
+    },
+    "决战终止战斗": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "roi": [
+                    7,
+                    5,
+                    95,
+                    705
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "任务结束"
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": {
+                "content": "<span style=\"color: red;\">存在破损舰船，终止决战</span>",
+                "display": [
+                    "log",
+                    "notification",
+                    "toast"
+                ]
+            }
+        }
+    }
+}

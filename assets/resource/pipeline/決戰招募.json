@@ -366,7 +366,10 @@
             "[JumpBack]重新连接",
             "决战寻找特定舰船",
             "放弃重开2"
-        ]
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "第二关开局：刷新卡池"
+        }
     },
     "决战寻找特定舰船": {
         "recognition": "OCR",

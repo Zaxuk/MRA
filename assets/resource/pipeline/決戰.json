@@ -2,13 +2,7 @@
     "开始自动决战": {
         "next": [
             "[JumpBack]重新连接",
-            "[JumpBack]领取奖励",
-            "点击决战",
-            "决战沉默战士",
-            "[JumpBack]活动退出",
-            "[JumpBack]退出决战",
-            "自动决战",
-            "识别决战关卡"
+            "决战设置修理策略"
         ]
     },
     "自动决战": {
@@ -1143,31 +1137,19 @@
         ]
     },
     "决战大破检测": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战快速修理"
-        ],
-        "connected": true,
-        "focus": {
-            "Node.Recognition.Succeeded": "检测到大破舰船"
-        }
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "judge_decision",
+                "custom_action_param": {
+                    "quick_node": "决战快速修理",
+                    "bath_node": "决战泡澡入口1",
+                    "continue_node": "决战开始出征",
+                    "terminate_node": "决战终止战斗"
+                }
+            }
+        },
+        "post_wait_freezes": 0
     },
     "决战快速修理": {
         "recognition": "OCR",
@@ -1175,7 +1157,9 @@
         "action": "Click",
         "next": [
             "[JumpBack]重新连接",
-            "决战修理舰船"
+            "决战修理舰船",
+            "决战修理中破舰船",
+            "决战开始出征"
         ]
     },
     "决战修理舰船": {
@@ -1201,6 +1185,34 @@
         "next": [
             "[JumpBack]重新连接",
             "决战修理舰船",
+            "决战修理中破舰船",
+            "决战开始出征"
+        ]
+    },
+    "决战修理中破舰船": {
+        "recognition": "ColorMatch",
+        "roi": [
+            60,
+            423,
+            888,
+            11
+        ],
+        "lower": [
+            233,
+            172,
+            25
+        ],
+        "upper": [
+            237,
+            182,
+            52
+        ],
+        "action": "Click",
+        "connected": true,
+        "enabled": false,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战修理中破舰船",
             "决战开始出征"
         ]
     },
@@ -1665,31 +1677,19 @@
         }
     },
     "决战大破检测2": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战快速修理2"
-        ],
-        "connected": true,
-        "focus": {
-            "Node.Recognition.Succeeded": "检测到大破舰船"
-        }
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "judge_decision",
+                "custom_action_param": {
+                    "quick_node": "决战快速修理2",
+                    "bath_node": "决战泡澡入口2",
+                    "continue_node": "决战开始出征2",
+                    "terminate_node": "决战终止战斗"
+                }
+            }
+        },
+        "post_wait_freezes": 0
     },
     "决战快速修理2": {
         "recognition": "OCR",
@@ -1697,7 +1697,9 @@
         "action": "Click",
         "next": [
             "[JumpBack]重新连接",
-            "决战修理舰船2"
+            "决战修理舰船2",
+            "决战修理中破舰船2",
+            "决战开始出征2"
         ]
     },
     "决战修理舰船2": {
@@ -1723,6 +1725,34 @@
         "next": [
             "[JumpBack]重新连接",
             "决战修理舰船2",
+            "决战修理中破舰船2",
+            "决战开始出征2"
+        ]
+    },
+    "决战修理中破舰船2": {
+        "recognition": "ColorMatch",
+        "roi": [
+            60,
+            423,
+            888,
+            11
+        ],
+        "lower": [
+            233,
+            172,
+            25
+        ],
+        "upper": [
+            237,
+            182,
+            52
+        ],
+        "action": "Click",
+        "connected": true,
+        "enabled": false,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战修理中破舰船2",
             "决战开始出征2"
         ]
     },
@@ -2045,6 +2075,21 @@
         ]
     },
     "决战快速修理BOSS": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "judge_decision",
+                "custom_action_param": {
+                    "quick_node": "决战快速修理执行BOSS",
+                    "bath_node": "决战泡澡入口BOSS1",
+                    "continue_node": "决战开始出征BOSS",
+                    "terminate_node": "决战终止战斗"
+                }
+            }
+        },
+        "post_wait_freezes": 0
+    },
+    "决战快速修理执行BOSS": {
         "recognition": "OCR",
         "expected": "快速修理",
         "action": "Click",
@@ -2127,6 +2172,21 @@
         }
     },
     "决战快速修理BOSS2": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "judge_decision",
+                "custom_action_param": {
+                    "quick_node": "决战快速修理执行BOSS2",
+                    "bath_node": "决战泡澡入口BOSS2",
+                    "continue_node": "决战开始出征BOSS2",
+                    "terminate_node": "决战终止战斗"
+                }
+            }
+        },
+        "post_wait_freezes": 0
+    },
+    "决战快速修理执行BOSS2": {
         "recognition": "OCR",
         "expected": "快速修理",
         "action": "Click",
@@ -2510,7 +2570,10 @@
             "决战寻找特定舰船",
             "决战凹开局刷新",
             "放弃重开2"
-        ]
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "第二关开局：命中凹开局节点"
+        }
     },
     "放弃重开2": {
         "recognition": "OCR",
@@ -2519,7 +2582,10 @@
         "next": [
             "[JumpBack]重新连接",
             "放弃撤退2"
-        ]
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "第二关开局：放弃重开"
+        }
     },
     "放弃撤退2": {
         "recognition": "TemplateMatch",
@@ -2748,31 +2814,19 @@
         ]
     },
     "决战大破检测3": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战快速修理3"
-        ],
-        "connected": true,
-        "focus": {
-            "Node.Recognition.Succeeded": "检测到大破舰船"
-        }
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "judge_decision",
+                "custom_action_param": {
+                    "quick_node": "决战快速修理3",
+                    "bath_node": "决战泡澡入口3",
+                    "continue_node": "决战开始出征3",
+                    "terminate_node": "决战终止战斗"
+                }
+            }
+        },
+        "post_wait_freezes": 0
     },
     "决战快速修理3": {
         "recognition": "OCR",
@@ -2780,7 +2834,9 @@
         "action": "Click",
         "next": [
             "[JumpBack]重新连接",
-            "决战修理舰船3"
+            "决战修理舰船3",
+            "决战修理中破舰船3",
+            "决战开始出征3"
         ]
     },
     "决战修理舰船3": {
@@ -2806,6 +2862,34 @@
         "next": [
             "[JumpBack]重新连接",
             "决战修理舰船3",
+            "决战修理中破舰船3",
+            "决战开始出征3"
+        ]
+    },
+    "决战修理中破舰船3": {
+        "recognition": "ColorMatch",
+        "roi": [
+            60,
+            423,
+            888,
+            11
+        ],
+        "lower": [
+            233,
+            172,
+            25
+        ],
+        "upper": [
+            237,
+            182,
+            52
+        ],
+        "action": "Click",
+        "connected": true,
+        "enabled": false,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战修理中破舰船3",
             "决战开始出征3"
         ]
     },
@@ -2943,6 +3027,21 @@
         ]
     },
     "决战快速修理BOSS3": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "judge_decision",
+                "custom_action_param": {
+                    "quick_node": "决战快速修理执行BOSS3",
+                    "bath_node": "决战泡澡入口BOSS3",
+                    "continue_node": "决战开始出征BOSS3",
+                    "terminate_node": "决战终止战斗"
+                }
+            }
+        },
+        "post_wait_freezes": 0
+    },
+    "决战快速修理执行BOSS3": {
         "recognition": "OCR",
         "expected": "快速修理",
         "action": "Click",
@@ -3329,31 +3428,19 @@
         }
     },
     "决战大破检测4": {
-        "recognition": "ColorMatch",
-        "roi": [
-            60,
-            423,
-            888,
-            11
-        ],
-        "lower": [
-            225,
-            86,
-            32
-        ],
-        "upper": [
-            229,
-            106,
-            57
-        ],
-        "next": [
-            "[JumpBack]重新连接",
-            "决战快速修理4"
-        ],
-        "connected": true,
-        "focus": {
-            "Node.Recognition.Succeeded": "检测到大破舰船"
-        }
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "judge_decision",
+                "custom_action_param": {
+                    "quick_node": "决战快速修理4",
+                    "bath_node": "决战泡澡入口4",
+                    "continue_node": "决战开始出征4",
+                    "terminate_node": "决战终止战斗"
+                }
+            }
+        },
+        "post_wait_freezes": 0
     },
     "决战快速修理4": {
         "recognition": "OCR",
@@ -3361,7 +3448,9 @@
         "action": "Click",
         "next": [
             "[JumpBack]重新连接",
-            "决战修理舰船4"
+            "决战修理舰船4",
+            "决战修理中破舰船4",
+            "决战开始出征4"
         ]
     },
     "决战修理舰船4": {
@@ -3387,6 +3476,34 @@
         "next": [
             "[JumpBack]重新连接",
             "决战修理舰船4",
+            "决战修理中破舰船4",
+            "决战开始出征4"
+        ]
+    },
+    "决战修理中破舰船4": {
+        "recognition": "ColorMatch",
+        "roi": [
+            60,
+            423,
+            888,
+            11
+        ],
+        "lower": [
+            233,
+            172,
+            25
+        ],
+        "upper": [
+            237,
+            182,
+            52
+        ],
+        "action": "Click",
+        "connected": true,
+        "enabled": false,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战修理中破舰船4",
             "决战开始出征4"
         ]
     },
@@ -3522,6 +3639,21 @@
         ]
     },
     "决战快速修理BOSS4": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "judge_decision",
+                "custom_action_param": {
+                    "quick_node": "决战快速修理执行BOSS4",
+                    "bath_node": "决战泡澡入口BOSS4",
+                    "continue_node": "决战开始出征BOSS4",
+                    "terminate_node": "决战终止战斗"
+                }
+            }
+        },
+        "post_wait_freezes": 0
+    },
+    "决战快速修理执行BOSS4": {
         "recognition": "OCR",
         "expected": "快速修理",
         "action": "Click",
