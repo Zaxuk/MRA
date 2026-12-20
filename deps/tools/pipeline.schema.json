@@ -255,6 +255,164 @@
         "jsonDefaultObject": {
             "default": {}
         },
+        "FocusDisplayEnum": {
+            "title": "Focus Display Enum",
+            "description": "消息展示渠道。",
+            "type": "string",
+            "enum": [
+                "log",
+                "toast",
+                "notification",
+                "dialog",
+                "modal"
+            ],
+            "default": "log",
+            "markdownDescription": "*string*\n\n消息展示渠道。可选，默认 `\"log\"`。\n\n可选值：`\"log\"` | `\"toast\"` | `\"notification\"` | `\"dialog\"` | `\"modal\"`"
+        },
+        "FocusDisplay": {
+            "title": "Focus Display",
+            "description": "消息展示渠道，支持单个渠道或渠道数组。",
+            "default": "log",
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/FocusDisplayEnum"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/FocusDisplayEnum"
+                    }
+                }
+            ],
+            "markdownDescription": "*string* | *string array*\n\n消息展示渠道，支持单个渠道或渠道数组。可选，默认 `\"log\"`。\n\n可选值：`\"log\"` | `\"toast\"` | `\"notification\"` | `\"dialog\"` | `\"modal\"`"
+        },
+        "FocusTemplateObject": {
+            "title": "Focus Template Object",
+            "description": "消息模板完整写法。",
+            "type": "object",
+            "unevaluatedProperties": false,
+            "properties": {
+                "content": {
+                    "title": "Content Property",
+                    "description": "消息模板内容，支持直接文本、文件路径、URL 和国际化键。",
+                    "type": "string",
+                    "markdownDescription": "*string*\n\n消息模板内容，支持直接文本、文件路径、URL 和国际化键。内容支持 Markdown 和 `{name}` 等占位符。"
+                },
+                "display": {
+                    "title": "Display Property",
+                    "description": "消息展示渠道，支持单个渠道或渠道数组。可选，默认 \"log\"。",
+                    "$ref": "#/$defs/FocusDisplay",
+                    "markdownDescription": "*string* | *string array*\n\n消息展示渠道，支持单个渠道或渠道数组。可选，默认 `\"log\"`。"
+                },
+                "trace": {
+                    "title": "Trace Property",
+                    "description": "是否上传本次节点结果到遥测平台。可选，默认值与消息类型相关。",
+                    "type": "boolean",
+                    "markdownDescription": "*bool*\n\n是否上传本次节点结果到遥测平台。可选，默认值与消息类型相关。"
+                }
+            }
+        },
+        "FocusTemplate": {
+            "title": "Focus Template",
+            "description": "消息模板，支持字符串简写或对象完整写法。",
+            "default": "",
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/FocusTemplateObject"
+                }
+            ],
+            "markdownDescription": "*string* | *object*\n\n消息模板。字符串等价于只设置 `content` 且 `display` 为 `\"log\"`；对象可设置 `content`、`display` 和 `trace`。"
+        },
+        "FocusTemplateMap": {
+            "title": "Focus Template Map",
+            "description": "PI 对象模板映射。Pipeline 的 focus 字段不强制该结构，因为回调协议定义为任意 JSON。",
+            "type": "object",
+            "properties": {
+                "Node.PipelineNode.Starting": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.PipelineNode.Succeeded": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.PipelineNode.Failed": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.RecognitionNode.Starting": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.RecognitionNode.Succeeded": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.RecognitionNode.Failed": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.ActionNode.Starting": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.ActionNode.Succeeded": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.ActionNode.Failed": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.NextList.Starting": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.NextList.Succeeded": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.NextList.Failed": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.Recognition.Starting": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.Recognition.Succeeded": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.Recognition.Failed": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.Action.Starting": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.Action.Succeeded": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.Action.Failed": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.WaitFreezes.Starting": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.WaitFreezes.Succeeded": {
+                    "$ref": "#/$defs/FocusTemplate"
+                },
+                "Node.WaitFreezes.Failed": {
+                    "$ref": "#/$defs/FocusTemplate"
+                }
+            },
+            "unevaluatedProperties": false,
+            "markdownDescription": "*object*\n\nPI 对象模板映射，键为节点回调消息类型。Pipeline 的 `focus` 字段不强制该结构，因为回调协议定义为任意 JSON。"
+        },
+        "Focus": {
+            "title": "Focus",
+            "description": "焦点相关数据。回调协议定义为任意 JSON，Pipeline 原样透传。",
+            "default": null,
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/FocusTemplateMap"
+                },
+                {
+                    "title": "Legacy Focus",
+                    "description": "兼容旧版或自定义 focus 值，不限制 JSON 类型。"
+                }
+            ],
+            "markdownDescription": "*any*\n\n焦点相关数据。回调协议定义为任意 JSON，Pipeline 原样透传。可选，默认 `null`。"
+        },
         "jsonStringStringPair": {
             "type": "array",
             "items": false,
@@ -564,6 +722,30 @@
             ],
             "default": true
         },
+        "jsonInt32OrStringOrList": {
+            "anyOf": [
+                {
+                    "type": "integer"
+                },
+                {
+                    "type": "string"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "anyOf": [
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "string"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "default": 0
+        },
         "TypeWithDependent": {
             "anyOf": [
                 {
@@ -585,7 +767,7 @@
                     "title": "ROI Property",
                     "description": "识别区域坐标。可选，默认 [0, 0, 0, 0] ，即全屏。",
                     "$ref": "#/$defs/jsonRoi",
-                    "markdownDescription": "*array<int, 4>* | *string*\n\n识别区域坐标。可选，默认 [0, 0, 0, 0] ，即全屏。\n\n- *array<int, 4>*: 识别区域坐标，[x, y, w, h]，若希望全屏可设为 [0, 0, 0, 0] 。\n\n- *string*: 填写节点名，在之前执行过的某节点识别到的目标范围内识别。"
+                    "markdownDescription": "*array<int, 4>* | *string*\n\n识别区域坐标。可选，默认 [0, 0, 0, 0] ，即全屏。\n\n- *array<int, 4>*: 识别区域坐标，[x, y, w, h]，若希望全屏可设为 [0, 0, 0, 0] 。\n\n- *string*: 填写节点名，在之前执行过的某节点识别到的目标范围内识别。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为识别失败。"
                 },
                 "roi_offset": {
                     "title": "ROI Offset Property",
@@ -627,7 +809,7 @@
                     "title": "ROI Property",
                     "description": "识别区域坐标。可选，默认 [0, 0, 0, 0] ，即全屏。",
                     "$ref": "#/$defs/jsonRoi",
-                    "markdownDescription": "*array<int, 4>* | *string*\n\n识别区域坐标。可选，默认 [0, 0, 0, 0] ，即全屏。\n\n- *array<int, 4>*: 识别区域坐标，[x, y, w, h]，若希望全屏可设为 [0, 0, 0, 0] 。\n\n- *string*: 填写节点名，在之前执行过的某节点识别到的目标范围内识别。"
+                    "markdownDescription": "*array<int, 4>* | *string*\n\n识别区域坐标。可选，默认 [0, 0, 0, 0] ，即全屏。\n\n- *array<int, 4>*: 识别区域坐标，[x, y, w, h]，若希望全屏可设为 [0, 0, 0, 0] 。\n\n- *string*: 填写节点名，在之前执行过的某节点识别到的目标范围内识别。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为识别失败。"
                 },
                 "roi_offset": {
                     "title": "ROI Offset Property",
@@ -1059,6 +1241,12 @@
                     "description": "模型 **文件夹** 路径。使用 `model/ocr` 文件夹的相对路径。可选，默认为空。",
                     "type": "string",
                     "markdownDescription": "*string*\n\n模型 **文件夹** 路径。使用 `model/ocr` 文件夹的相对路径。可选，默认为空。\n\n若为空，则为 `model/ocr` 根目录下的模型文件。\n\n文件夹中需要包含 `rec.onnx`, `det.onnx`, `keys.txt` 三个文件。"
+                },
+                "color_filter": {
+                    "title": "Color Filter Property",
+                    "description": "颜色过滤。填写某个 ColorMatch 节点名，先使用该节点的颜色参数对图像进行二值化，再送入 OCR 识别。可选，默认为空。",
+                    "type": "string",
+                    "markdownDescription": "*string*\n\n颜色过滤。填写某个 `ColorMatch` 节点名，先使用该节点的颜色参数（`method`、`lower`、`upper`）对图像进行二值化，再送入 OCR 识别。可选，默认为空。\n\n仅使用该节点的颜色二值化逻辑，不依赖其 `count`、`order_by` 等结果参数。\n\n设置了该字段的 OCR 节点不参与 batch 优化。"
                 }
             }
         },
@@ -1120,9 +1308,9 @@
                 },
                 "expected": {
                     "title": "Expected Property",
-                    "description": "期望的分类下标。可选，默认匹配所有结果。",
-                    "$ref": "#/$defs/jsonInt32OrList",
-                    "markdownDescription": "*int* | *list<int, >*\n\n期望的分类下标。可选，默认匹配所有结果。"
+                    "description": "期望的分类下标或类别名称（字符串）, 列表内可混合整数和字符串。可选，默认匹配所有结果。",
+                    "$ref": "#/$defs/jsonInt32OrStringOrList",
+                    "markdownDescription": "*int* | *string* | *list<int | string>*\n\n期望的分类下标或类别名称（字符串）, 列表内可混合整数和字符串。可选，默认匹配所有结果。"
                 },
                 "order_by": {
                     "title": "Order By Property",
@@ -1215,9 +1403,9 @@
                 },
                 "expected": {
                     "title": "Expected Property",
-                    "description": "期望的分类下标。可选，默认匹配所有结果。",
-                    "$ref": "#/$defs/jsonInt32OrList",
-                    "markdownDescription": "*int* | *list<int, >*\n\n期望的分类下标。可选，默认匹配所有结果。"
+                    "description": "期望的分类下标或类别名称（字符串）, 列表内可混合整数和字符串。可选，默认匹配所有结果。",
+                    "$ref": "#/$defs/jsonInt32OrStringOrList",
+                    "markdownDescription": "*int* | *string* | *list<int | string>*\n\n期望的分类下标或类别名称（字符串）, 列表内可混合整数和字符串。可选，默认匹配所有结果。"
                 },
                 "threshold": {
                     "title": "Threshold Property",
@@ -1300,9 +1488,9 @@
             "properties": {
                 "sub_name": {
                     "title": "Sub Name Property",
-                    "description": "子识别别名。可选。后续子识别可通过 `roi: sub_name` 引用之前子识别的 `filtered` 作为 ROI；同名以最后一个为准；仅当前节点内有效。（仅支持 `And`）",
+                    "description": "子识别别名。可选。后续子识别可通过 `roi: sub_name` 引用之前子识别的 `filtered` 作为 ROI；同名以最后一个为准；仅当前节点内有效。若无选中的结果（例如 `index` 越界），则视为无 ROI，引用方识别失败。（仅支持 `And`）",
                     "type": "string",
-                    "markdownDescription": "*string*\n\n子识别别名。可选。\n\n后续子识别可通过 `roi: sub_name` 引用之前子识别的 `filtered` 作为 ROI；同名以最后一个为准；仅当前节点内有效。（仅支持 `And`）"
+                    "markdownDescription": "*string*\n\n子识别别名。可选。\n\n后续子识别可通过 `roi: sub_name` 引用之前子识别的 `filtered` 作为 ROI；同名以最后一个为准；仅当前节点内有效。若无选中的结果（例如 `index` 越界），则视为无 ROI，引用方识别失败。（仅支持 `And`）"
                 }
             }
         },
@@ -1447,6 +1635,12 @@
                     "description": "识别参数，任意类型，会通过 `MaaCustomRecognitionCallback`.`custom_recognition_param` 传出。可选，默认 `null` 。",
                     "$ref": "#/$defs/jsonDefaultObject",
                     "markdownDescription": "*any*\n\n识别参数，任意类型，会通过 `MaaCustomRecognitionCallback`.`custom_recognition_param` 传出。可选，默认 `null` 。"
+                },
+                "index": {
+                    "title": "Index Property",
+                    "description": "命中第几个结果。可选，默认 0 。",
+                    "$ref": "#/$defs/jsonInt32",
+                    "markdownDescription": "*int*\n\n命中第几个结果。可选，默认 0 。\n\n自定义识别可在 `MaaCustomRecognitionCallback`.`out_detail` 中写入一个多结果 JSON 对象，即 `{\"$all\": [{\"box\": [x, y, w, h], \"detail\": any}, ...]}` 形式，`$filtered` 同理。结果顺序由回调自行决定，框架不排序。假设返回了 N 个结果，则 `index` 的取值范围为 [-N, N - 1] ，其中负数使用类 Python 的规则转换为 N - index 。若超出范围，则视为当前识别无结果。"
                 }
             },
             "allOf": [
@@ -2087,7 +2281,7 @@
                     "title": "Target Property",
                     "description": "点击目标的位置。可选，默认 true 。",
                     "$ref": "#/$defs/jsonTarget",
-                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n点击目标的位置。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
+                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n点击目标的位置。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为动作失败。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
                 },
                 "target_offset": {
                     "title": "Target Offset Property",
@@ -2099,7 +2293,7 @@
                     "title": "Contact Property",
                     "description": "触点编号，用于区分不同的触控点。可选，默认 0 。",
                     "$ref": "#/$defs/jsonUInt32",
-                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
+                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Android Native 控制器：表示手指编号（0 为第一根手指，取值 0–15）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
                     "default": 0
                 },
                 "pressure": {
@@ -2148,7 +2342,7 @@
                     "title": "Target Property",
                     "description": "长按目标的位置。可选，默认 true 。",
                     "$ref": "#/$defs/jsonTarget",
-                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n长按目标的位置。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
+                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n长按目标的位置。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为动作失败。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
                 },
                 "target_offset": {
                     "title": "Target Offset Property",
@@ -2167,7 +2361,7 @@
                     "title": "Contact Property",
                     "description": "触点编号，用于区分不同的触控点。可选，默认 0 。",
                     "$ref": "#/$defs/jsonUInt32",
-                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
+                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Android Native 控制器：表示手指编号（0 为第一根手指，取值 0–15）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
                     "default": 0
                 },
                 "pressure": {
@@ -2216,7 +2410,7 @@
                     "title": "Begin Property",
                     "description": "滑动起点。可选，默认 true 。",
                     "$ref": "#/$defs/jsonTarget",
-                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n滑动起点。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
+                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n滑动起点。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为动作失败。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
                 },
                 "begin_offset": {
                     "title": "Begin Offset Property",
@@ -2228,7 +2422,7 @@
                     "title": "End Property",
                     "description": "滑动终点。可选，默认 true 。",
                     "$ref": "#/$defs/jsonTargetOrList",
-                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>* | *list<true | string | array<int, 2> | array<int, 4>>*\n\n滑动终点。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。\n\n- *list<...>*: v4.5.x 版本新增支持，可配置滑动途径点，列表内各项不抬手连续滑动。"
+                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>* | *list<true | string | array<int, 2> | array<int, 4>>*\n\n滑动终点。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为动作失败。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。\n\n- *list<...>*: v4.5.x 版本新增支持，可配置滑动途径点，列表内各项不抬手连续滑动。"
                 },
                 "end_offset": {
                     "title": "End Offset Property",
@@ -2260,7 +2454,7 @@
                     "title": "Contact Property",
                     "description": "触点编号，用于区分不同的触控点。可选，默认 0 。",
                     "$ref": "#/$defs/jsonUInt32",
-                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
+                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Android Native 控制器：表示手指编号（0 为第一根手指，取值 0–15）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
                     "default": 0
                 },
                 "pressure": {
@@ -2394,14 +2588,14 @@
                     "title": "Contact Property",
                     "description": "触点编号，用于区分不同的触控点。可选，默认 0 。",
                     "$ref": "#/$defs/jsonUInt32",
-                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
+                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Android Native 控制器：表示手指编号（0 为第一根手指，取值 0–15）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
                     "default": 0
                 },
                 "target": {
                     "title": "Target Property",
                     "description": "触控目标的位置。可选，默认 true 。",
                     "$ref": "#/$defs/jsonTarget",
-                    "markdownDescription": "*true* | *string* | *array<int, 4>*\n\n触控目标的位置。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。\n\n- *array<int, 4>*: 目标为固定坐标区域内随机一点，[x, y, w, h]，若希望全屏可设为 [0, 0, 0, 0] 。"
+                    "markdownDescription": "*true* | *string* | *array<int, 4>*\n\n触控目标的位置。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为动作失败。\n\n- *array<int, 4>*: 目标为固定坐标区域内随机一点，[x, y, w, h]，若希望全屏可设为 [0, 0, 0, 0] 。"
                 },
                 "target_offset": {
                     "title": "Target Offset Property",
@@ -2415,6 +2609,13 @@
                     "$ref": "#/$defs/jsonInt32",
                     "markdownDescription": "*int*\n\n触控压力，范围取决于控制器实现。可选，默认 0 。",
                     "default": 0
+                },
+                "auto_up": {
+                    "title": "Auto Up Property",
+                    "description": "任务停止、结束或控制器销毁时是否自动抬起仍按住的触点。可选，默认 false 。仅对 TouchDown 生效。",
+                    "$ref": "#/$defs/jsonBooleanFalse",
+                    "markdownDescription": "*bool*\n\n任务停止、结束或控制器销毁时是否自动抬起仍按住的触点。可选，默认 false 。\n\n仅对 `TouchDown` 生效。设为 true 后，若用户中途停止任务、任务正常结束或控制器销毁时仍未 `TouchUp`，将自动抬起以免设备保持按下。已配对 `TouchUp` 的不会再自动抬一次。",
+                    "default": false
                 }
             }
         },
@@ -2485,7 +2686,7 @@
                     "title": "Contact Property",
                     "description": "触点编号，用于区分不同的触控点。可选，默认 0 。",
                     "$ref": "#/$defs/jsonUInt32",
-                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
+                    "markdownDescription": "*uint*\n\n触点编号，用于区分不同的触控点。可选，默认 0 。\n\n- Adb 控制器：表示手指编号（0 为第一根手指，1 为第二根手指，以此类推）\n- Android Native 控制器：表示手指编号（0 为第一根手指，取值 0–15）\n- Win32 控制器：表示鼠标按键编号（0 为左键，1 为右键，2 为中键，3 为 XBUTTON1，4 为 XBUTTON2）",
                     "default": 0
                 }
             }
@@ -2527,7 +2728,7 @@
                     "title": "Target Property",
                     "description": "滚动目标的位置，鼠标会先移动到该位置再进行滚动。可选，默认 true 。",
                     "$ref": "#/$defs/jsonTarget",
-                    "markdownDescription": "*true* | *string* | *array<int, 4>*\n\n滚动目标的位置，鼠标会先移动到该位置再进行滚动。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。\n\n- *array<int, 4>*: 目标为固定坐标区域内随机一点，[x, y, w, h]，若希望全屏可设为 [0, 0, 0, 0] 。"
+                    "markdownDescription": "*true* | *string* | *array<int, 4>*\n\n滚动目标的位置，鼠标会先移动到该位置再进行滚动。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为动作失败。\n\n- *array<int, 4>*: 目标为固定坐标区域内随机一点，[x, y, w, h]，若希望全屏可设为 [0, 0, 0, 0] 。"
                 },
                 "target_offset": {
                     "title": "Target Offset Property",
@@ -2595,6 +2796,13 @@
                     "description": "与 `key` 相同，向下兼容字段。",
                     "$ref": "#/$defs/jsonInt32",
                     "markdownDescription": "*int*\n\n与 `key` 相同，向下兼容字段。"
+                },
+                "auto_up": {
+                    "title": "Auto Up Property",
+                    "description": "任务停止、结束或控制器销毁时是否自动抬起仍按下的按键。可选，默认 false 。",
+                    "$ref": "#/$defs/jsonBooleanFalse",
+                    "markdownDescription": "*bool*\n\n任务停止、结束或控制器销毁时是否自动抬起仍按下的按键。可选，默认 false 。\n\n设为 true 后，若用户中途停止任务、任务正常结束或控制器销毁时仍未 `KeyUp`，将自动抬起以免设备保持按下。已配对 `KeyUp` 的不会再自动抬一次。",
+                    "default": false
                 }
             },
             "anyOf": [
@@ -2659,6 +2867,13 @@
                     "description": "与 `key` 相同，向下兼容字段。",
                     "$ref": "#/$defs/jsonInt32",
                     "markdownDescription": "*int*\n\n与 `key` 相同，向下兼容字段。"
+                },
+                "auto_up": {
+                    "title": "Auto Up Property",
+                    "description": "仅对 KeyDown 生效，KeyUp 忽略该字段。可选，默认 false 。",
+                    "$ref": "#/$defs/jsonBooleanFalse",
+                    "markdownDescription": "*bool*\n\n仅对 `KeyDown` 生效，`KeyUp` 忽略该字段。可选，默认 false 。",
+                    "default": false
                 }
             },
             "anyOf": [
@@ -3166,6 +3381,68 @@
                 }
             }
         },
+        "Screencap": {
+            "type": "object",
+            "properties": {
+                "filename": {
+                    "title": "Filename Property",
+                    "description": "保存截图的文件名（不含扩展名）。可选，默认使用 \"时间戳_节点名\" 格式。",
+                    "type": "string",
+                    "markdownDescription": "*string*\n\n保存截图的文件名（不含扩展名）。可选，默认使用 `时间戳_节点名` 格式。\n\n截图保存在 `log_dir/screencap/` 目录下。"
+                },
+                "format": {
+                    "title": "Format Property",
+                    "description": "图片格式。可选，默认 \"png\"。",
+                    "type": "string",
+                    "enum": [
+                        "png",
+                        "jpg",
+                        "jpeg"
+                    ],
+                    "default": "png",
+                    "markdownDescription": "*string*\n\n图片格式。可选，默认 `\"png\"`（无损）。\n\n可选值：`\"png\"` | `\"jpg\"` | `\"jpeg\"`"
+                },
+                "quality": {
+                    "title": "Quality Property",
+                    "description": "图片质量，仅对 jpg/jpeg 有效。可选，默认 100。",
+                    "type": "integer",
+                    "default": 100,
+                    "minimum": 0,
+                    "maximum": 100,
+                    "markdownDescription": "*int*\n\n图片质量（0-100），仅对 `jpg` / `jpeg` 格式有效。可选，默认 100。\n\n`png` 格式始终为无损压缩，此字段无效。"
+                }
+            }
+        },
+        "ScreencapV1": {
+            "properties": {
+                "action": {
+                    "const": "Screencap"
+                }
+            },
+            "allOf": [
+                {
+                    "$ref": "#/$defs/Screencap"
+                }
+            ]
+        },
+        "ScreencapV2": {
+            "properties": {
+                "type": {
+                    "const": "Screencap"
+                },
+                "param": {
+                    "unevaluatedProperties": false,
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/Screencap"
+                        },
+                        {
+                            "$ref": "#/$defs/jsonComments"
+                        }
+                    ]
+                }
+            }
+        },
         "CustomAction": {
             "type": "object",
             "properties": {
@@ -3173,7 +3450,7 @@
                     "title": "Target Property",
                     "description": "目标的位置，会通过 `MaaCustomActionCallback`.`box` 传出。可选，默认 true 。",
                     "$ref": "#/$defs/jsonTarget",
-                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n目标的位置，会通过 `MaaCustomActionCallback`.`box` 传出。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
+                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n目标的位置，会通过 `MaaCustomActionCallback`.`box` 传出。可选，默认 true 。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为动作失败。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
                 },
                 "target_offset": {
                     "title": "Target Offset Property",
@@ -3301,6 +3578,7 @@
                 "StopTask",
                 "Command",
                 "Shell",
+                "Screencap",
                 "Custom"
             ]
         },
@@ -3498,6 +3776,16 @@
                     "anyOf": [
                         {
                             "$ref": "#/$defs/Swipe/properties/only_hover"
+                        }
+                    ]
+                },
+                "auto_up": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Touch/properties/auto_up"
+                        },
+                        {
+                            "$ref": "#/$defs/KeyDown/properties/auto_up"
                         }
                     ]
                 }
@@ -3742,6 +4030,17 @@
                     }
                 },
                 {
+                    "label": "ScreencapV1",
+                    "body": "^ \"Screencap\""
+                },
+                {
+                    "label": "ScreencapV2",
+                    "body": {
+                        "type": "Screencap",
+                        "param": {}
+                    }
+                },
+                {
                     "label": "CustomActionV1",
                     "body": "^ \"Custom\",\n\"custom_action\": \"\""
                 },
@@ -3822,6 +4121,9 @@
                 },
                 {
                     "$ref": "#/$defs/ShellV1"
+                },
+                {
+                    "$ref": "#/$defs/ScreencapV1"
                 },
                 {
                     "$ref": "#/$defs/CustomActionV1"
@@ -3908,6 +4210,9 @@
                             "$ref": "#/$defs/ShellV2"
                         },
                         {
+                            "$ref": "#/$defs/ScreencapV2"
+                        },
+                        {
                             "$ref": "#/$defs/CustomActionV2"
                         }
                     ]
@@ -3966,7 +4271,7 @@
                     "title": "Target Property",
                     "description": "等待目标的位置。可选，默认 true。",
                     "$ref": "#/$defs/jsonTarget",
-                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n等待目标的位置。可选，默认 true。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
+                    "markdownDescription": "*true* | *string* | *array<int, 2>* | *array<int, 4>*\n\n等待目标的位置。可选，默认 true。\n\n- *true*: 目标为本节点中刚刚识别到的位置（即自身）。\n\n- *string*: 填写节点名，目标为之前执行过的某节点识别到的位置。也支持 `[Anchor]锚点名` 格式引用锚点对应的节点。若引用的前置节点或锚点识别结果为空，则视为动作失败。\n\n- *array<int, 2>*: 固定坐标点 [x, y]。\n\n- *array<int, 4>*: 固定坐标区域 [x, y, w, h]，会在矩形内随机选取一点（越靠近中心概率越高，边缘概率相对较低），若希望全屏可设为 [0, 0, 0, 0] 。"
                 },
                 "target_offset": {
                     "title": "Target Offset Property",
@@ -4181,9 +4486,26 @@
                 },
                 "focus": {
                     "title": "Focus Property",
-                    "description": "关注节点，会额外产生部分回调消息。可选，默认 null，不产生回调消息。",
-                    "$ref": "#/$defs/jsonDefaultNull",
-                    "markdownDescription": "*any*\n\n关注节点，会额外产生部分回调消息。可选，默认 null，不产生回调消息。\n\n详见 [节点通知](#节点通知)。"
+                    "description": "关注节点，透传焦点相关数据。可选，默认 null，不产生回调消息。",
+                    "$ref": "#/$defs/Focus",
+                    "markdownDescription": "*any*\n\n关注节点，透传焦点相关数据。可选，默认 null，不产生回调消息。\n\n详见 [节点通知](#节点通知)。",
+                    "defaultSnippets": [
+                        {
+                            "label": "Node action messages",
+                            "description": "Insert common node action focus templates.",
+                            "body": {
+                                "Node.Action.Starting": "${1:Node starting}",
+                                "Node.Action.Failed": {
+                                    "content": "${2:Node failed}",
+                                    "display": [
+                                        "log",
+                                        "toast"
+                                    ],
+                                    "trace": true
+                                }
+                            }
+                        }
+                    ]
                 },
                 "attach": {
                     "title": "Attach Property",
