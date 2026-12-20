@@ -1,0 +1,1050 @@
+{
+    "task": [
+        {
+            "name": "决战考文垂",
+            "entry": "开始考文垂决战",
+            "default_check": false,
+            "description": "./docs/刷决战.md",
+            "option": [
+                "决战选择关卡",
+                "决战打完次数",
+                "决战船舱满自动拆船（危险功能）",
+                "决战使用奇尔沙治",
+                "决战大破/中破舰船处理",
+                "决战修理方式"
+            ],
+            "pipeline_override": {
+                "战备舰队获取": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战考文垂开局选船"
+                    ]
+                },
+                "初始确定": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "考文垂使用紫貂技能"
+                    ]
+                },
+                "决战检测紫貂技能": {
+                    "enabled": false
+                },
+                "使用紫貂技能后购买经验": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "buy_exp_if_full"
+                        }
+                    }
+                },
+                "使用紫貂技能后购买经验1": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "buy_exp_if_full"
+                        }
+                    }
+                },
+                "决战购买经验值": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "buy_exp_if_full"
+                        }
+                    }
+                },
+                "前进点确认A1": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "战备舰队获取"
+                    ]
+                },
+                "决战添加舰船": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "add_ship_auto"
+                        }
+                    }
+                },
+                "决战次级添加": {
+                    "recognition": {
+                        "type": "DirectHit",
+                        "param": {}
+                    },
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "add_ship_phase"
+                        }
+                    },
+                    "pre_delay": 500,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战继续添加"
+                    ]
+                },
+                "决战退出添加": {
+                    "on_error": [
+                        "决战大破检测",
+                        "决战开始出征"
+                    ]
+                },
+                "决战自动补给": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战添加舰船"
+                    ]
+                },
+                "决战进入编队界面": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战自动补给",
+                        "决战添加舰船",
+                        "决战大破检测",
+                        "决战开始出征"
+                    ]
+                },
+                "决战退出添加保险": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "考文垂统计编队A",
+                        "决战开始出征"
+                    ]
+                },
+                "决战点击继续": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "考文垂重置E61标记",
+                        "决战再点继续"
+                    ]
+                },
+                "决战决策1": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战确认通关",
+                        "考文垂E61阶段",
+                        "决战进入编队界面",
+                        "[JumpBack]决战请选择前进点",
+                        "[JumpBack]决战招募识别",
+                        "决战识别boss点",
+                        "[JumpBack]决战检测紫貂技能",
+                        "[JumpBack]决战检测经验将满",
+                        "[JumpBack]决战进入编队"
+                    ]
+                },
+                "决战E6-2凹开局2": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "考文垂第二关开局"
+                    ]
+                },
+                "决战阵型": {
+                    "expected": [
+                        "复纵"
+                    ]
+                },
+                "决战阵型2": {
+                    "expected": [
+                        "复纵"
+                    ]
+                },
+                "决战阵型3": {
+                    "expected": [
+                        "复纵"
+                    ]
+                },
+                "决战阵型4": {
+                    "expected": [
+                        "复纵"
+                    ]
+                },
+                "决战追击": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "考文垂追击判断"
+                    ]
+                },
+                "决战前进点选择X1": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "pick_advance_point"
+                        }
+                    }
+                },
+                "进入沉默战士决战E6-3": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "考文垂第三关开局",
+                        "决战决策4"
+                    ]
+                },
+                "决战决策3": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战确认通关3",
+                        "考文垂第二关紫貂技能",
+                        "决战进入编队界面3",
+                        "[JumpBack]决战请选择前进点",
+                        "[JumpBack]考文垂补满潜艇",
+                        "决战识别boss点2",
+                        "[JumpBack]决战检测等级",
+                        "[JumpBack]决战进入编队"
+                    ]
+                },
+                "决战E6-2凹开局": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "考文垂第二关开局"
+                    ]
+                },
+                "决战识别boss点": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "mark_boss_point"
+                        }
+                    }
+                },
+                "决战识别boss点2": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "mark_boss_point"
+                        }
+                    }
+                },
+                "决战识别boss点3": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "use_boss_vice_skill"
+                        }
+                    }
+                },
+                "决战沉默战士E6-1": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "set_current_stage",
+                            "custom_action_param": {
+                                "stage": "1"
+                            }
+                        }
+                    }
+                },
+                "决战沉默战士E6-2": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "set_current_stage",
+                            "custom_action_param": {
+                                "stage": "2",
+                                "click": true
+                            }
+                        }
+                    },
+                    "on_error": []
+                },
+                "决战沉默战士E6-22": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "set_current_stage",
+                            "custom_action_param": {
+                                "stage": "2",
+                                "click": true
+                            }
+                        }
+                    },
+                    "on_error": []
+                },
+                "决战沉默战士E6-3": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "set_current_stage",
+                            "custom_action_param": {
+                                "stage": "3"
+                            }
+                        }
+                    }
+                },
+                "决战决策4": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战确认通关4",
+                        "考文垂第三关开局",
+                        "决战进入编队界面4",
+                        "[JumpBack]决战请选择前进点",
+                        "[JumpBack]考文垂补满潜艇",
+                        "决战识别boss点3",
+                        "[JumpBack]决战检测紫貂技能3",
+                        "[JumpBack]决战检测等级",
+                        "[JumpBack]决战进入编队"
+                    ]
+                },
+                "决战检测等级": {
+                    "recognition": {
+                        "type": "DirectHit",
+                        "param": {}
+                    },
+                    "inverse": false,
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "check_level_before_exp"
+                        }
+                    }
+                },
+                "决战检测拥有点数": {
+                    "timeout": 1000
+                },
+                "决战再点继续": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战确认通关",
+                        "决战决策1",
+                        "决战再点继续"
+                    ]
+                },
+                "决战再点继续3": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战确认通关3",
+                        "决战决策3",
+                        "决战再点继续3"
+                    ]
+                },
+                "决战再点继续4": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战确认通关4",
+                        "决战决策4",
+                        "决战沉默战士E6完成",
+                        "决战再点继续4"
+                    ]
+                },
+                "决战进入编队": {
+                    "post_delay": 1200,
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战进入编队界面",
+                        "决战大破检测",
+                        "决战开始出征"
+                    ]
+                },
+                "决战开始出征": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战阵型",
+                        "决战点击继续",
+                        "[JumpBack]决战开始战斗",
+                        "[JumpBack]决战追击"
+                    ]
+                },
+                "决战开始战斗": {
+                    "recognition": {
+                        "type": "OCR",
+                        "param": {
+                            "expected": [
+                                "开始战斗"
+                            ],
+                            "roi": [
+                                900,
+                                600,
+                                380,
+                                120
+                            ]
+                        }
+                    }
+                },
+                "考文垂设置拆船开关": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "set_dismantle_option",
+                            "custom_action_param": {
+                                "value": "No"
+                            }
+                        }
+                    }
+                },
+                "决战点击确认通关": {
+                    "recognition": {
+                        "type": "OCR",
+                        "param": {
+                            "roi": [
+                                510,
+                                570,
+                                260,
+                                120
+                            ]
+                        }
+                    }
+                },
+                "决战点击确认通关2": {
+                    "recognition": {
+                        "type": "OCR",
+                        "param": {
+                            "roi": [
+                                510,
+                                570,
+                                260,
+                                120
+                            ]
+                        }
+                    }
+                },
+                "决战点击确认通关3": {
+                    "recognition": {
+                        "type": "OCR",
+                        "param": {
+                            "roi": [
+                                510,
+                                570,
+                                260,
+                                120
+                            ]
+                        }
+                    }
+                },
+                "决战点击确认通关4": {
+                    "recognition": {
+                        "type": "OCR",
+                        "param": {
+                            "roi": [
+                                510,
+                                570,
+                                260,
+                                120
+                            ]
+                        }
+                    }
+                },
+                "更换副官": {
+                    "pre_delay": 800
+                },
+                "检查副官": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "紫貂",
+                        "副官翻页",
+                        "副官关闭"
+                    ]
+                },
+                "决战设置修理方式": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战设置泡澡快修阈值"
+                    ]
+                },
+                "决战浴场全部入浴": {
+                    "recognition": {
+                        "type": "OCR",
+                        "param": {
+                            "expected": [
+                                "全部入浴"
+                            ],
+                            "roi": [
+                                817,
+                                98,
+                                169,
+                                48
+                            ]
+                        }
+                    },
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战泡澡满位检测",
+                        "决战泡澡搓澡",
+                        "决战泡澡返回编队"
+                    ]
+                },
+                "决战泡澡满位检测": {
+                    "recognition": {
+                        "type": "OCR",
+                        "param": {
+                            "expected": [
+                                "全部入浴"
+                            ],
+                            "roi": [
+                                817,
+                                98,
+                                169,
+                                48
+                            ]
+                        }
+                    }
+                },
+                "决战泡澡选择船只": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "决战浴场全部入浴",
+                        "决战泡澡搓澡"
+                    ],
+                    "on_error": [
+                        "决战泡澡搓澡",
+                        "决战泡澡返回编队"
+                    ]
+                },
+                "决战沉默战士E6完成": {
+                    "next": [
+                        "[JumpBack]重新连接",
+                        "开始考文垂决战",
+                        "决战结束"
+                    ]
+                }
+            }
+        }
+    ],
+    "option": {
+        "决战选择关卡": {
+            "cases": [
+                {
+                    "name": "E6",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "E5",
+                    "pipeline_override": {
+                        "识别决战关卡": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "识别决战点",
+                                "[JumpBack]决战沉默战士E6",
+                                "[JumpBack]决战沉默战士E4",
+                                "[JumpBack]决战沉默战士E3",
+                                "[JumpBack]决战沉默战士E2",
+                                "[JumpBack]决战沉默战士E1"
+                            ]
+                        },
+                        "识别决战点": {
+                            "expected": "猎火鸡"
+                        },
+                        "决战沉默战士E6-1": {
+                            "template": "决战/E5-1.png",
+                            "roi": [
+                                404,
+                                56,
+                                235,
+                                243
+                            ]
+                        },
+                        "进入沉默战士决战E6-1": {
+                            "template": "决战/E5-1.png",
+                            "roi": [
+                                404,
+                                56,
+                                235,
+                                243
+                            ]
+                        },
+                        "决战沉默战士E6-23": {
+                            "roi": [
+                                830,
+                                117,
+                                283,
+                                267
+                            ]
+                        },
+                        "决战沉默战士E6-2": {
+                            "roi": [
+                                830,
+                                117,
+                                283,
+                                267
+                            ]
+                        },
+                        "决战沉默战士E6-22": {
+                            "roi": [
+                                830,
+                                117,
+                                283,
+                                267
+                            ]
+                        },
+                        "决战沉默战士E6-3": {
+                            "roi": [
+                                555,
+                                327,
+                                266,
+                                246
+                            ]
+                        },
+                        "进入沉默战士决战E6-3": {
+                            "roi": [
+                                555,
+                                327,
+                                266,
+                                246
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "E4",
+                    "pipeline_override": {
+                        "识别决战关卡": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "识别决战点",
+                                "[JumpBack]决战沉默战士E6",
+                                "[JumpBack]决战沉默战士E5上",
+                                "[JumpBack]决战沉默战士E3",
+                                "[JumpBack]决战沉默战士E2",
+                                "[JumpBack]决战沉默战士E1"
+                            ]
+                        },
+                        "识别决战点": {
+                            "expected": "反攻"
+                        },
+                        "决战沉默战士E6-1": {
+                            "template": "决战/E4-1.png",
+                            "roi": [
+                                352,
+                                95,
+                                234,
+                                219
+                            ]
+                        },
+                        "进入沉默战士决战E6-1": {
+                            "template": "决战/E4-1.png",
+                            "roi": [
+                                352,
+                                95,
+                                234,
+                                219
+                            ]
+                        },
+                        "决战沉默战士E6-23": {
+                            "template": "决战/E6-1.png",
+                            "roi": [
+                                636,
+                                248,
+                                223,
+                                230
+                            ]
+                        },
+                        "决战沉默战士E6-2": {
+                            "template": "决战/E6-1.png",
+                            "roi": [
+                                636,
+                                248,
+                                223,
+                                230
+                            ]
+                        },
+                        "决战沉默战士E6-22": {
+                            "template": "决战/E6-1.png",
+                            "roi": [
+                                636,
+                                248,
+                                223,
+                                230
+                            ]
+                        },
+                        "决战沉默战士E6-3": {
+                            "template": "决战/E4-3.png",
+                            "roi": [
+                                867,
+                                161,
+                                228,
+                                238
+                            ]
+                        },
+                        "进入沉默战士决战E6-3": {
+                            "template": "决战/E4-3.png",
+                            "roi": [
+                                867,
+                                161,
+                                228,
+                                238
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "决战打完次数": {
+            "type": "switch",
+            "description": "开启后一直打到游戏内决战次数耗尽；关闭时按「决战指定次数」执行（只打一次请关闭此项，并把「决战指定次数」填 1）",
+            "cases": [
+                {
+                    "name": "No",
+                    "pipeline_override": {},
+                    "option": [
+                        "决战指定次数"
+                    ]
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "决战沉默战士E6完成": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "识别决战点"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "决战指定次数": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "决战指定次数",
+                    "description": "关闭「决战打完次数」时生效，表示最多完整打几次决战",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^[1-9][0-9]*$",
+                    "pattern_msg": "必须为正整数"
+                }
+            ],
+            "pipeline_override": {
+                "开始考文垂决战": {
+                    "max_hit": "{决战指定次数}"
+                }
+            }
+        },
+        "决战船舱满自动拆船（危险功能）": {
+            "type": "switch",
+            "cases": [
+                {
+                    "name": "No",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "考文垂设置拆船开关": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_dismantle_option",
+                                    "custom_action_param": {
+                                        "value": "Yes"
+                                    }
+                                }
+                            }
+                        },
+                        "决战解装": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "拆船点击添加"
+                            ]
+                        },
+                        "拆船结束退出": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "[JumpBack]领取奖励",
+                                "决战沉默战士E6-2",
+                                "决战沉默战士E6-22",
+                                "进入沉默战士决战E6-3",
+                                "决战决策3",
+                                "决战决策4",
+                                "决战设置修理策略"
+                            ]
+                        }
+                    },
+                    "option": [
+                        "拆船保留装备"
+                    ]
+                }
+            ]
+        },
+        "决战使用奇尔沙治": {
+            "type": "switch",
+            "description": "开启后将在第三关使用奇尔沙治，如未开启奇尔沙治请关闭",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "决战沉默战士E6-3": {
+                            "next": [
+                                "[JumpBack]重新连接",
+                                "进入沉默战士决战E6-3"
+                            ]
+                        },
+                        "决战使用奇尔沙治技能": {
+                            "enabled": false
+                        },
+                        "决战检测紫貂技能3": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "决战大破/中破舰船处理": {
+            "description": "与大破/中破有关的检测、修理与入浴选择；“修”类会按所选范围处理，“终止”类在检测到对应破损时结束任务；“智能修理”在一半及以上潜艇受损或存在大破潜艇时触发修理（修理全部中破/大破潜艇），修理方式沿用“决战修理方式”",
+            "cases": [
+                {
+                    "name": "存在大破修大破",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "大破",
+                                        "mode": "repair",
+                                        "select": "大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战中破修理BOSS": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS2": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS3": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS4": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "存在大破修中/大破",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "大破",
+                                        "mode": "repair",
+                                        "select": "中破大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战修理中破舰船": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船2": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船3": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船4": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "存在中破修中/大破",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "中破大破",
+                                        "mode": "repair",
+                                        "select": "中破大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战修理中破舰船": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船2": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船3": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船4": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "存在大破终止战斗",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "大破",
+                                        "mode": "terminate",
+                                        "select": "大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战中破修理BOSS": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS2": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS3": {
+                            "enabled": false
+                        },
+                        "决战中破修理BOSS4": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "存在中破终止战斗",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "中破大破",
+                                        "mode": "terminate",
+                                        "select": "中破大破"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "智能修理",
+                    "pipeline_override": {
+                        "决战设置修理策略": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_strategy",
+                                    "custom_action_param": {
+                                        "threshold": "大破",
+                                        "mode": "smart",
+                                        "select": "中破大破"
+                                    }
+                                }
+                            }
+                        },
+                        "决战修理中破舰船": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船2": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船3": {
+                            "enabled": true
+                        },
+                        "决战修理中破舰船4": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ]
+        },
+        "决战修理方式": {
+            "type": "switch",
+            "description": "<span style=\"color: red;\">自动泡澡会占用修理位，修理位满时按设定间隔等待空位</span><br>检测到破损后点击右上角修理舰船，选择舰船并全部入浴，然后返回编队等待修理完成；泡澡期间不会使用快速修理",
+            "cases": [
+                {
+                    "name": "快速修理",
+                    "pipeline_override": {}
+                },
+                {
+                    "name": "自动泡澡",
+                    "pipeline_override": {
+                        "决战设置修理方式": {
+                            "action": {
+                                "type": "Custom",
+                                "param": {
+                                    "custom_action": "set_repair_mode",
+                                    "custom_action_param": {
+                                        "bath": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "option": [
+                        "泡澡检查间隔(ms)",
+                        "泡澡等待空位(ms)",
+                        "泡澡超时快速修理(分钟)"
+                    ]
+                }
+            ]
+        },
+        "泡澡检查间隔(ms)": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "泡澡检查间隔(ms)",
+                    "default": "60000",
+                    "pipeline_type": "int",
+                    "verify": "^[1-9][0-9]*$",
+                    "pattern_msg": "必须为正整数"
+                }
+            ],
+            "pipeline_override": {
+                "决战泡澡等待": {
+                    "post_delay": "{泡澡检查间隔(ms)}"
+                }
+            }
+        },
+        "泡澡等待空位(ms)": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "泡澡等待空位(ms)",
+                    "default": "60000",
+                    "pipeline_type": "int",
+                    "verify": "^[1-9][0-9]*$",
+                    "pattern_msg": "必须为正整数"
+                }
+            ],
+            "pipeline_override": {
+                "决战泡澡等待空位": {
+                    "post_delay": "{泡澡等待空位(ms)}"
+                }
+            }
+        },
+        "泡澡超时快速修理(分钟)": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "泡澡超时快速修理(分钟)",
+                    "description": "自动泡澡时，浴场里单艘剩余修理时间超过该分钟数的潜艇点气泡改用快速修理（消耗快速修理工具），其余继续泡澡；填 0 关闭",
+                    "default": "0",
+                    "pipeline_type": "int",
+                    "verify": "^[0-9]+$",
+                    "pattern_msg": "必须为非负整数"
+                }
+            ],
+            "pipeline_override": {
+                "决战设置泡澡快修阈值": {
+                    "action": {
+                        "type": "Custom",
+                        "param": {
+                            "custom_action": "set_bath_quick_repair",
+                            "custom_action_param": {
+                                "minutes": "{泡澡超时快速修理(分钟)}"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

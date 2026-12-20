@@ -1,0 +1,921 @@
+{
+    "开始考文垂决战": {
+        "next": [
+            "[JumpBack]重新连接",
+            "考文垂撤退到关卡列表",
+            "考文垂退出出征准备",
+            "考文垂设置拆船开关",
+            "决战设置修理策略"
+        ]
+    },
+    "考文垂退出出征准备": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "出征准备"
+                ],
+                "roi": [
+                    0,
+                    0,
+                    400,
+                    90
+                ]
+            }
+        },
+        "action": "Click",
+        "target": [
+            14,
+            13,
+            58,
+            54
+        ],
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "考文垂撤退到关卡列表"
+        ]
+    },
+    "考文垂设置拆船开关": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_dismantle_option",
+                "custom_action_param": {
+                    "value": "No"
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战设置修理策略"
+        ]
+    },
+    "决战设置泡澡快修阈值": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_bath_quick_repair",
+                "custom_action_param": {
+                    "minutes": 0
+                }
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "自动决战主流程"
+        ]
+    },
+    "考文垂撤退到关卡列表": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "撤退"
+                ],
+                "roi": [
+                    0,
+                    0,
+                    200,
+                    80
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "考文垂撤退确认",
+            "识别决战关卡"
+        ]
+    },
+    "考文垂撤退确认": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "确认退出",
+                    "清空本关卡"
+                ],
+                "roi": [
+                    320,
+                    150,
+                    640,
+                    160
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    725,
+                    388,
+                    140,
+                    44
+                ]
+            }
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "识别决战关卡"
+        ]
+    },
+    "决战开局全屏OCR": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [],
+                "roi": [
+                    0,
+                    0,
+                    1280,
+                    720
+                ]
+            }
+        }
+    },
+    "决战战备确定": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/战备舰队获取确定.png"
+            }
+        }
+    },
+    "决战编队潜艇计数": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "潜艇",
+                    "导潜",
+                    "潜"
+                ],
+                "roi": [
+                    40,
+                    370,
+                    1230,
+                    70
+                ]
+            }
+        }
+    },
+    "考文垂潜艇重复标记": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "决战/+1.png",
+                    "决战/+2.png",
+                    "决战/+3.png"
+                ],
+                "roi": [
+                    0,
+                    0,
+                    1280,
+                    720
+                ],
+                "threshold": 0.85,
+                "order_by": "Score"
+            }
+        }
+    },
+    "决战奖励箱图标": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/奖励箱.png",
+                "roi": [
+                    0,
+                    0,
+                    1280,
+                    720
+                ],
+                "threshold": 0.72,
+                "order_by": "Score"
+            }
+        }
+    },
+    "考文垂点数数值": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [],
+                "roi": [
+                    88,
+                    610,
+                    100,
+                    50
+                ]
+            }
+        }
+    },
+    "考文垂战备点数": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [],
+                "roi": [
+                    1120,
+                    0,
+                    160,
+                    70
+                ]
+            }
+        }
+    },
+    "考文垂副官等级": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [],
+                "roi": [
+                    18,
+                    578,
+                    120,
+                    50
+                ]
+            }
+        }
+    },
+    "决战泡澡搓澡": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "scrub_bath_ships"
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战泡澡返回编队"
+        ]
+    },
+    "决战考文垂开局选船": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "select_coventry_start"
+            }
+        },
+        "pre_delay": 1500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "初始确定"
+        ]
+    },
+    "考文垂使用紫貂技能": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "use_zidiao_skill"
+            }
+        },
+        "pre_delay": 1500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战决策1"
+        ]
+    },
+    "考文垂统计编队A": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "count_fleet_subs"
+            }
+        },
+        "pre_delay": 1000,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战大破检测"
+        ]
+    },
+    "考文垂统计编队B": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "count_fleet_subs"
+            }
+        },
+        "pre_delay": 1000,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战大破检测2"
+        ]
+    },
+    "考文垂统计编队C": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "count_fleet_subs"
+            }
+        },
+        "pre_delay": 1000,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战大破检测3"
+        ]
+    },
+    "决战考文垂招募B": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "战备舰队获取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "recruit_cost4_subs",
+                "custom_action_param": {
+                    "count": 99
+                }
+            }
+        },
+        "pre_delay": 1500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战决策2"
+        ]
+    },
+    "决战考文垂招募C": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "战备舰队获取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "recruit_cost4_subs",
+                "custom_action_param": {
+                    "count": 99
+                }
+            }
+        },
+        "pre_delay": 1500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战决策3"
+        ]
+    },
+    "考文垂E61阶段": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "advance_e61_phase"
+            }
+        },
+        "pre_delay": 500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "考文垂第一关招募",
+            "决战进入编队界面",
+            "[JumpBack]决战请选择前进点",
+            "[JumpBack]决战招募识别",
+            "决战识别boss点",
+            "[JumpBack]决战检测紫貂技能",
+            "[JumpBack]决战检测经验将满",
+            "[JumpBack]决战进入编队"
+        ]
+    },
+    "考文垂第一关招募": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "战备舰队获取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "recruit_cost4_subs",
+                "custom_action_param": {
+                    "count": 99
+                }
+            }
+        },
+        "pre_delay": 1200,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战决策1"
+        ]
+    },
+    "考文垂重置E61标记": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "reset_e61_phase_flag"
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战再点继续"
+        ]
+    },
+    "考文垂设置B阶段": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_coventry_phase",
+                "custom_action_param": {
+                    "phase": "B"
+                }
+            }
+        },
+        "pre_delay": 500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战决策2"
+        ]
+    },
+    "考文垂设置C阶段": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "set_coventry_phase",
+                "custom_action_param": {
+                    "phase": "C"
+                }
+            }
+        },
+        "pre_delay": 500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战决策3"
+        ]
+    },
+    "考文垂B进入编队": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战自动补给2",
+            "考文垂离队B",
+            "决战添加舰船B"
+        ]
+    },
+    "考文垂C进入编队": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战自动补给3",
+            "决战添加舰船C"
+        ]
+    },
+    "考文垂离队B": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "remove_coventry"
+            }
+        },
+        "pre_delay": 800,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战添加舰船B"
+        ]
+    },
+    "决战添加舰船B": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/添加舰船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战次级添加B",
+            "决战退出添加B"
+        ]
+    },
+    "决战次级添加B": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    48,
+                    94,
+                    146,
+                    289
+                ],
+                "expected": [
+                    "潜艇",
+                    "大青花鱼",
+                    "射水鱼",
+                    "鹦鹉螺",
+                    "芬奇",
+                    "鹰",
+                    "潜",
+                    "IIIA",
+                    "lllA",
+                    "伊-201",
+                    "K-21",
+                    "M-296"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    0,
+                    -10,
+                    0
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "决战添加舰船B",
+            "决战退出添加B"
+        ]
+    },
+    "决战退出添加B": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战退出添加保险B"
+        ]
+    },
+    "决战退出添加保险B": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png"
+            }
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "考文垂统计编队B",
+            "决战大破检测2",
+            "决战开始出征2"
+        ]
+    },
+    "决战添加舰船C": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/添加舰船.png"
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战次级添加C",
+            "决战退出添加C"
+        ]
+    },
+    "决战次级添加C": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    48,
+                    94,
+                    146,
+                    289
+                ],
+                "expected": [
+                    "潜艇",
+                    "大青花鱼",
+                    "射水鱼",
+                    "鹦鹉螺",
+                    "芬奇",
+                    "鹰",
+                    "潜",
+                    "IIIA",
+                    "lllA",
+                    "伊-201",
+                    "K-21",
+                    "M-296"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    5,
+                    0,
+                    -10,
+                    0
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "决战添加舰船C",
+            "决战退出添加C"
+        ]
+    },
+    "决战退出添加C": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "通用/退出.png",
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战退出添加保险C"
+        ]
+    },
+    "决战退出添加保险C": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "战斗/开始出征.png"
+            }
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "考文垂统计编队C",
+            "决战大破检测3",
+            "决战开始出征3"
+        ]
+    },
+    "考文垂统计编队第二关": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/决战编队.png"
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "count_fleet_and_exit"
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战E6-2凹开局2",
+            "[JumpBack]决战前进点A1"
+        ]
+    },
+    "考文垂第二关紫貂技能": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "决战/紫貂技能.png",
+                "threshold": 0.95,
+                "roi": [
+                    228,
+                    587,
+                    114,
+                    114
+                ]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "use_zidiao_after_prep"
+            }
+        },
+        "post_delay": 500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战进入编队界面3",
+            "[JumpBack]决战请选择前进点",
+            "[JumpBack]决战招募",
+            "决战识别boss点2",
+            "[JumpBack]决战检测等级",
+            "决战进入编队"
+        ],
+        "focus": {
+            "Node.Recognition.Succeeded": "第二关开局使用紫貂技能"
+        }
+    },
+    "考文垂补满潜艇": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "战备舰队获取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "fill_subs"
+            }
+        },
+        "pre_delay": 800,
+        "post_wait_freezes": 0
+    },
+    "考文垂第三关开局": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "战备舰队获取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "skip_recruit_if_full",
+                "custom_action_param": {
+                    "force": true
+                }
+            }
+        },
+        "pre_delay": 500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战决策4"
+        ]
+    },
+    "考文垂追击判断": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "pursue_if_reward"
+            }
+        },
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接"
+        ]
+    },
+    "考文垂第二关开局": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "战备舰队获取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "skip_recruit_if_full",
+                "custom_action_param": {
+                    "force": true
+                }
+            }
+        },
+        "pre_delay": 500,
+        "post_wait_freezes": 0,
+        "next": [
+            "[JumpBack]重新连接",
+            "决战决策3",
+            "决战随机招募"
+        ]
+    },
+    "决战继续添加": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "after_add_select"
+            }
+        },
+        "pre_delay": 300,
+        "post_wait_freezes": 0
+    },
+    "考文垂奇尔沙治技能图标": {
+        "recognition": "TemplateMatch",
+        "template": "决战/奇尔沙治技能.png",
+        "roi": [
+            228,
+            587,
+            114,
+            114
+        ],
+        "threshold": 0.95,
+        "order_by": "Score"
+    },
+    "考文垂副官奇尔沙治图标": {
+        "recognition": "TemplateMatch",
+        "template": "决战/副官奇尔沙治.png",
+        "roi": [
+            640,
+            190,
+            200,
+            80
+        ],
+        "threshold": 0.9,
+        "order_by": "Score"
+    },
+    "考文垂等待修理": {
+        "post_delay": 60000,
+        "next": [
+            "决战大破检测"
+        ]
+    },
+    "考文垂再点继续2": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "决战点击继续",
+                "target_offset": [
+                    0,
+                    30,
+                    0,
+                    0
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "决战确认通关3",
+            "决战决策3",
+            "考文垂再点继续2"
+        ]
+    },
+    "考文垂再点继续3": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "决战点击继续",
+                "target_offset": [
+                    0,
+                    30,
+                    0,
+                    0
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]重新连接",
+            "决战确认通关4",
+            "决战决策4",
+            "决战沉默战士E6完成",
+            "考文垂再点继续3"
+        ]
+    }
+}
