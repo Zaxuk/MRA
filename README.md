@@ -54,13 +54,23 @@ MRA，基于全新架构的 战舰少女R 小助手。图像技术 + 模拟控�
 
 ---
 
+## 下载与更新
+
+请前往 [GitHub Releases](https://github.com/Zaxuk/MRA/releases) 下载最新版本。
+
+- 桌面端：Windows / macOS / Linux（x64 / arm64），提供 MFAA / MXU / PiCLI 三种客户端
+- Android：当前 fork 未配置签名 secrets，暂不提供 APK；可参考开发文档配置后自行构建
+- 本 fork 不接入 Mirror酱，也不提供原地自动更新，请手动下载新版压缩包覆盖安装
+
+---
+
 ## 使用交流/问题反馈/功能建议
 
-QQ群457094182
+QQ群457094182（上游交流群）
+
+问题反馈与功能建议请优先在本仓库 [Issues](https://github.com/Zaxuk/MRA/issues) 提交。
 
 本项目目前缺少开发和测试人员，难免可能存在bug或者功能不完善的地方
-
-如果使用中遇到bug或有其他功能建议欢迎提issue或者加入QQ群反馈
 
 反馈问题请点设置-关于我们-导出日志按钮后附上日志文件
 
@@ -72,6 +82,7 @@ QQ群457094182
 
 - [新手上路](./docs/zh_cn/用户文档/新手上路.md)(**使用前必看**)
 - [功能介绍](./docs/zh_cn/用户文档/功能介绍.md)
+- [刷决战（含决战考文垂说明）](./docs/zh_cn/用户文档/刷决战.md)
 - [MaaPiCli使用说明](./docs/zh_cn/用户文档/MaaPiCli.md)
 - [连接设置](./docs/zh_cn/用户文档/连接设置.md)
 - [常见问题](./docs/zh_cn/用户文档/常见问题.md)
@@ -119,7 +130,9 @@ QQ群457094182
 
 [![Star History Chart](https://api.star-history.com/svg?repos=Zaxuk/MRA&type=Date)](https://star-history.com/#Zaxuk/MRA&Date)
 
-## 赞助
+## 赞助（上游作者）
+
+以下为上游 MRA 作者的赞助入口，本 fork 不代收赞助：
 
 <!-- markdownlint-disable MD045 -->
 <a href="https://afdian.com/a/Saratoga">

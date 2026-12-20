@@ -54,13 +54,23 @@ This repository is **Zaxuk/MRA**, an independent fork of Saratoga-Official/MRA. 
 
 ---
 
+## Download and updates
+
+Download the latest version from [GitHub Releases](https://github.com/Zaxuk/MRA/releases).
+
+- Desktop: Windows / macOS / Linux (x64 / arm64), with MFAA / MXU / PiCLI clients
+- Android: no APK is currently provided by this fork because signing secrets are not configured; see the developer documentation to build your own
+- This fork does not use MirrorChyan or in-place auto updates; download the new archive manually
+
+---
+
 ## Community and feedback
 
-QQ group: 457094182
+QQ group: 457094182 (upstream community)
+
+Please report bugs or feature requests via this repository's [Issues](https://github.com/Zaxuk/MRA/issues) first.
 
 The project currently lacks developers and testers, so bugs or incomplete features are possible.
-
-If you run into a bug or have a suggestion, open an issue or ask in the QQ group.
 
 When reporting a problem, use Settings - About - Export logs and attach the log file.
 
@@ -119,7 +129,9 @@ Thanks to the following developers for their contributions:
 
 [![Star History Chart](https://api.star-history.com/svg?repos=Zaxuk/MRA&type=Date)](https://star-history.com/#Zaxuk/MRA&Date)
 
-## Sponsor
+## Sponsor (upstream author)
+
+The link below is the upstream MRA author's sponsor page; this fork does not collect donations:
 
 <!-- markdownlint-disable MD045 -->
 <a href="https://afdian.com/a/Saratoga">
