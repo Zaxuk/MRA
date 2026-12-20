@@ -13,12 +13,11 @@ MRA，基于全新架构的 战舰少女R 小助手。图像技术 + 模拟控�
 </div>
 
 <p align="center">
-  <img alt="license" src="https://img.shields.io/github/license/Saratoga-Official/MRA">
+  <img alt="license" src="https://img.shields.io/github/license/Zaxuk/MRA">
   <img alt="Pipeline" src="https://img.shields.io/badge/Pipeline-%23454545?logo=paddypower&logoColor=%23FFFFFF">
   <img alt="platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android-blueviolet">
-  <img alt="commit" src="https://img.shields.io/github/commit-activity/m/Saratoga-Official/MRA">
-  <img alt="stars" src="https://img.shields.io/github/stars/Saratoga-Official/MRA?style=social">
-  <a href="https://mirrorchyan.com/zh/projects?rid=MaaJR" target="_blank"><img alt="mirrorc" src="https://img.shields.io/badge/Mirror%E9%85%B1-%239af3f6?logo=countingworkspro&logoColor=4f46e5"></a>
+  <img alt="commit" src="https://img.shields.io/github/commit-activity/m/Zaxuk/MRA">
+  <img alt="stars" src="https://img.shields.io/github/stars/Zaxuk/MRA?style=social">
 </p>
 
 <div align="center">
@@ -29,7 +28,7 @@ MRA，基于全新架构的 战舰少女R 小助手。图像技术 + 模拟控�
 
 安卓端由 **[MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)** 强力驱动！
 
-本项目项目已接入 **[Mirror酱](./docs/zh_cn/用户文档/Mirror酱.md)** 资源更新方式
+本仓库为 **Zaxuk/MRA**（独立 fork 自 Saratoga-Official/MRA），不接入 Mirror酱；更新请从 [GitHub Releases](https://github.com/Zaxuk/MRA/releases) 下载。
 
 </div>
 
@@ -50,6 +49,8 @@ MRA，基于全新架构的 战舰少女R 小助手。图像技术 + 模拟控�
 6. 自动造船
 
 7. 活动关卡练级
+
+8. 决战考文垂（开局选船、三关流程、智能修理、自动泡澡/搓澡、泡澡超时快速修理）
 
 ---
 
@@ -74,8 +75,8 @@ QQ群457094182
 - [MaaPiCli使用说明](./docs/zh_cn/用户文档/MaaPiCli.md)
 - [连接设置](./docs/zh_cn/用户文档/连接设置.md)
 - [常见问题](./docs/zh_cn/用户文档/常见问题.md)
-- [Mirror酱使用说明](./docs/zh_cn/用户文档/Mirror酱.md)
-- [开发文档](https://github.com/Saratoga-Official/MRA/blob/main/docs/zh_cn/开发文档/开发入门.md)
+- [GitHub Releases](https://github.com/Zaxuk/MRA/releases)
+- [开发文档](https://github.com/Zaxuk/MRA/blob/main/docs/zh_cn/开发文档/开发入门.md)
 - 更多文档请前往 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 主仓库查看
 
 ---
@@ -108,15 +109,15 @@ QQ群457094182
 
 感谢以下开发者对本项目作出的贡献:
 
-<a href="https://github.com/Saratoga-Official/MRA/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Saratoga-Official/MRA&max=1000" />
+<a href="https://github.com/Zaxuk/MRA/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Zaxuk/MRA&max=1000" />
 </a>
 
 ---
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Saratoga-Official/MRA&type=Date)](https://star-history.com/#Saratoga-Official/MRA&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Zaxuk/MRA&type=Date)](https://star-history.com/#Zaxuk/MRA&Date)
 
 ## 赞助
 

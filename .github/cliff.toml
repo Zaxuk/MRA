@@ -1,5 +1,5 @@
 [remote.github]
-owner = "Saratoga-Official"
+owner = "Zaxuk"
 repo = "MRA"
 #自用时换成自己的仓库owner和repo
 #注意，本地git user需与github一致才能实现成功@
@@ -61,11 +61,7 @@ body = """
 """
 
 # 尾部
-footer = """
-
-[已有 Mirror酱 CDK？点击前往高速下载](https://mirrorchyan.com/zh/projects?rid=MaaJR)
-
-"""
+footer = ""
 
 [git]
 # 过滤提交

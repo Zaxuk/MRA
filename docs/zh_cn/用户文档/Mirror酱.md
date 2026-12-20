@@ -1,5 +1,7 @@
 # Mirror酱使用说明
 
+> 注意：Zaxuk/MRA fork 不接入 Mirror酱（interface.json 未设置 mirrorchyan_rid），请直接从 [GitHub Releases](https://github.com/Zaxuk/MRA/releases) 下载更新。
+
 - [Mirror酱使用说明](#mirror酱使用说明)
   - [购买Mirror酱CDK](#购买Mirror酱CDK)
   - [使用Mirror酱自动更新](#使用Mirror酱自动更新)
@@ -33,7 +35,7 @@ Android 版资源随 APK 打包，不支持单独更新资源，需要安装新 
 
 [下载链接](https://mirrorchyan.com/zh/projects?rid=MaaJR)
 
-桌面端压缩包可从该页面下载；Android 端请从 [GitHub Releases](https://github.com/Saratoga-Official/MRA/releases) 获取 APK。
+桌面端压缩包可从该页面下载；Android 端请从 [GitHub Releases](https://github.com/Zaxuk/MRA/releases) 获取 APK。
 
 ## 使用Mirror酱遇到问题
 

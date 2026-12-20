@@ -6,10 +6,8 @@
     "contact": "QQ群457094182",
     "license": "./LICENSE",
     "welcome": "./resource/announcement/Announcement.md",
-    "github": "https://github.com/Saratoga-Official/MRA",
+    "github": "https://github.com/Zaxuk/MRA",
     "title": "MRA DEBUG_VERSION | 舰R小助手",
-    "mirrorchyan_rid": "MaaJR",
-    "mirrorchyan_multiplatform": true,
     "controller": [
         {
             "name": "安卓端",

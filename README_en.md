@@ -13,12 +13,11 @@ MRA is an assistant for Warship Girls R built on a modern architecture. Image re
 </div>
 
 <p align="center">
-  <img alt="license" src="https://img.shields.io/github/license/Saratoga-Official/MRA">
+  <img alt="license" src="https://img.shields.io/github/license/Zaxuk/MRA">
   <img alt="Pipeline" src="https://img.shields.io/badge/Pipeline-%23454545?logo=paddypower&logoColor=%23FFFFFF">
   <img alt="platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android-blueviolet">
-  <img alt="commit" src="https://img.shields.io/github/commit-activity/m/Saratoga-Official/MRA">
-  <img alt="stars" src="https://img.shields.io/github/stars/Saratoga-Official/MRA?style=social">
-  <a href="https://mirrorchyan.com/zh/projects?rid=MaaJR" target="_blank"><img alt="mirrorc" src="https://img.shields.io/badge/MirrorChyan-%239af3f6?logo=countingworkspro&logoColor=4f46e5"></a>
+  <img alt="commit" src="https://img.shields.io/github/commit-activity/m/Zaxuk/MRA">
+  <img alt="stars" src="https://img.shields.io/github/stars/Zaxuk/MRA?style=social">
 </p>
 
 <div align="center">
@@ -29,7 +28,7 @@ Powered by **[MaaFramework](https://github.com/MaaXYZ/MaaFramework)**, **[MFAAva
 
 The Android app is powered by **[MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)**.
 
-This project supports resource updates through **[MirrorChyan](./docs/en_us/user/mirrorchyan.md)**.
+This repository is **Zaxuk/MRA**, an independent fork of Saratoga-Official/MRA. MirrorChyan updates are not used; download updates from [GitHub Releases](https://github.com/Zaxuk/MRA/releases).
 
 </div>
 
@@ -50,6 +49,8 @@ This project supports resource updates through **[MirrorChyan](./docs/en_us/user
 6. Automatic construction.
 
 7. Leveling on event maps.
+
+8. Coventry decisive battle (initial ship selection, three-stage flow, smart repair, automatic bath/scrubbing, overtime quick repair).
 
 ---
 
@@ -74,8 +75,8 @@ Pull requests are welcome.
 - [MaaPiCli guide](./docs/en_us/user/maapicli.md)
 - [Connection settings](./docs/en_us/user/connection.md)
 - [FAQ](./docs/en_us/user/faq.md)
-- [MirrorChyan guide](./docs/en_us/user/mirrorchyan.md)
-- [Developer documentation](https://github.com/Saratoga-Official/MRA/blob/main/docs/en_us/developer/README.md)
+- [GitHub Releases](https://github.com/Zaxuk/MRA/releases)
+- [Developer documentation](https://github.com/Zaxuk/MRA/blob/main/docs/en_us/developer/README.md)
 - For more documentation, see the [MaaFramework](https://github.com/MaaXYZ/MaaFramework) repository
 
 ---
@@ -108,15 +109,15 @@ By downloading and using this software, you indicate that you have read and agre
 
 Thanks to the following developers for their contributions:
 
-<a href="https://github.com/Saratoga-Official/MRA/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Saratoga-Official/MRA&max=1000" />
+<a href="https://github.com/Zaxuk/MRA/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Zaxuk/MRA&max=1000" />
 </a>
 
 ---
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=Saratoga-Official/MRA&type=Date)](https://star-history.com/#Saratoga-Official/MRA&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Zaxuk/MRA&type=Date)](https://star-history.com/#Zaxuk/MRA&Date)
 
 ## Sponsor
 

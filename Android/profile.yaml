@@ -44,7 +44,7 @@ agent:
         MAAFW_BINARY_PATH: "{nativeLibs}"
 
 # 包名拼成 com.aliothmoon.maafw.mra；图标须 png/webp，由 tools/stage_android.py 从 logo.ico 转出。
-# 应用内更新默认查 PI 的 mirrorchyan_rid（MaaJR，按 os=android 过滤），所以不另写 update 段。
+# 应用内更新：本 fork 不接入 Mirror酱（interface.json 不设置 mirrorchyan_rid），从 GitHub Releases 手动更新。
 app:
   id: mra
   label: MRA

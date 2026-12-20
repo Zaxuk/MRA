@@ -1,5 +1,7 @@
 # Using MirrorChyan
 
+> Note: The Zaxuk/MRA fork does not use MirrorChyan (interface.json has no mirrorchyan_rid); download updates from [GitHub Releases](https://github.com/Zaxuk/MRA/releases).
+
 [简体中文](../../zh_cn/用户文档/Mirror酱.md)
 
 MirrorChyan is a third-party distribution service for open-source applications. It is itself open source. Users pay for the service, and revenue is shared with developers. By accessing or using it, you agree to its [terms](https://mirrorchyan.com/disclaimer.html).
@@ -16,7 +18,7 @@ MirrorChyan is a third-party distribution service for open-source applications. 
 
 ## Download a full package
 
-Open the [MRA download page on MirrorChyan](https://mirrorchyan.com/zh/projects?rid=MaaJR) and select your desktop package. For Android, get the APK from [GitHub Releases](https://github.com/Saratoga-Official/MRA/releases).
+Open the [MRA download page on MirrorChyan](https://mirrorchyan.com/zh/projects?rid=MaaJR) and select your desktop package. For Android, get the APK from [GitHub Releases](https://github.com/Zaxuk/MRA/releases).
 
 ## Get help
 

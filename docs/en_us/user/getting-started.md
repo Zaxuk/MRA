@@ -27,7 +27,7 @@ See the prerequisites for the client you downloaded; the Windows runtimes above 
 
 ## 3. Download the right package
 
-Download MRA from [GitHub Releases](https://github.com/Saratoga-Official/MRA/releases) or use [MirrorChyan](mirrorchyan.md) for desktop downloads. Desktop packages follow the pattern `MRA-<os>-<arch>-<client>-<tag>.zip`, where `<client>` is `MFAA` or `MXU` for a graphical client, or `PiCLI` for the command line.
+Download MRA from [GitHub Releases](https://github.com/Zaxuk/MRA/releases) or use [MirrorChyan](mirrorchyan.md) for desktop downloads. Desktop packages follow the pattern `MRA-<os>-<arch>-<client>-<tag>.zip`, where `<client>` is `MFAA` or `MXU` for a graphical client, or `PiCLI` for the command line.
 
 ### Windows
 
@@ -50,7 +50,7 @@ Download the `linux-x86_64` or `linux-aarch64` package, extract it, and run the 
 
 ### Android
 
-Download the APK from [GitHub Releases](https://github.com/Saratoga-Official/MRA/releases). Resources are bundled into the APK, so install a new APK to update them. Building or signing your own APK is covered in the [developer Android guide](https://github.com/Saratoga-Official/MRA/blob/main/docs/en_us/developer/android.md).
+Download the APK from [GitHub Releases](https://github.com/Zaxuk/MRA/releases). Resources are bundled into the APK, so install a new APK to update them. Building or signing your own APK is covered in the [developer Android guide](https://github.com/Zaxuk/MRA/blob/main/docs/en_us/developer/android.md).
 
 To control a physical Android device from desktop MRA over ADB, see the [MaaFramework instructions](https://github.com/MaaXYZ/MaaFramework/issues/475).
 
